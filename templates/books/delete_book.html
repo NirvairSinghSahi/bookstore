@@ -1,0 +1,29 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Delete Book - Bookstore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h2>Delete Book</h2>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the following book?</p>
+                <div class="alert alert-warning">
+                    <h5>{{ book.title }}</h5>
+                    <p class="mb-0">by {{ book.author }}</p>
+                </div>
+                <p class="text-danger"><strong>This action cannot be undone!</strong></p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, Delete Book</button>
+                    <a href="{% url 'book_detail' book.id %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,33 @@
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }} - Bookstore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ book.title }}</h2>
+                <h5 class="text-muted">by {{ book.author }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Publication Year:</strong> {{ book.year }}</p>
+                <p><strong>Rating:</strong> {{ book.rating }}/10</p>
+                <hr>
+                <h5>Description:</h5>
+                <p>{{ book.description }}</p>
+                <hr>
+                <p><small class="text-muted">Added by: {{ book.created_by.username }} on {{ book.created_at|date:"F d, Y" }}</small></p>
+            </div>
+            <div class="card-footer">
+                {% if user.is_authenticated and user == book.created_by %}
+                    <a href="{% url 'edit_book' book.id %}" class="btn btn-warning">Edit Book</a>
+                    <a href="{% url 'delete_book' book.id %}" class="btn btn-danger">Delete Book</a>
+                {% endif %}
+                <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
